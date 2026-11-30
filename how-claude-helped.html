@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Built This</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a student's honest project log; plain and first person.
+   IDEA: a lab notebook beside the planetarium — the same night sky, now with notes.
+   PICTURE: a vertical flight path of eight prompts, each a star on one line.
+   COLOUR and TYPE: same deep-space ground and sun accent as the app; Sora headings, Inter body.
+   LAYOUT: one reading column, a sticky row of section links, prompt cards on a timeline. */
+:root{color-scheme:dark;--bg:#060914;--ink:#eef1fb;--mute:#a3abc6;--card:#0d1226;--line:rgba(255,255,255,.12);--sun:#fff1bf;--arts:#ff5d8f;--env:#3ddc97;--child:#ffc145;--med:#5cc8ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sun)}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);margin:0 0 14px}
+h2{font-size:clamp(23px,2.6vw,30px);margin:48px 0 14px}
+h3{font-size:18px;margin:0 0 6px}
+p,li{color:var(--mute)}p b,li b{color:var(--ink)}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{display:flex;align-items:center;gap:16px;padding:14px max(3vw,14px);border-bottom:1px solid var(--line)}
+header.top a{font:500 14px Inter,sans-serif;text-decoration:none;color:var(--mute)}
+header.top a.home{font:600 15px Sora,sans-serif;color:var(--ink);margin-right:auto}
+.hero{padding:clamp(36px,6vw,72px) 0 8px}
+.kick{font-size:13px;color:var(--mute);margin-bottom:8px}
+.lead{font-size:18px;color:var(--ink)}
+.scroll{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);z-index:2}
+.scroll a{flex:none;font-size:14px;text-decoration:none;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:6px 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:24px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stats b{display:block;font:600 26px Sora,sans-serif;color:var(--ink)}
+.stats span{font-size:13px;color:var(--mute)}
+.path{position:relative;margin:20px 0;padding-left:30px}
+.path::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;border-left:1px dashed rgba(255,241,191,.4)}
+.pr{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.pr::before{content:"";position:absolute;left:-27px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px var(--sun)}
+.pr .when{font-size:13px;color:var(--mute);margin-bottom:4px}
+.pr ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+.small{font-size:14px}
+.pr blockquote{margin:10px 0;padding:10px 14px;border-left:3px solid var(--sun);background:rgba(255,241,191,.05);color:var(--ink);border-radius:0 8px 8px 0}
+.pr p{margin:6px 0 0;font-size:15px}
+.dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 18px;margin:12px 0}
+.dl dt{color:var(--ink);font-weight:600}.dl dd{margin:0 0 10px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}td{color:var(--ink)}
+code{background:#11183a;padding:1px 6px;border-radius:5px;font-size:14px;overflow-wrap:anywhere}
+footer{margin:56px 0 0;padding:20px 0 36px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:600px){.dl{grid-template-columns:1fr}.dl dd{margin-bottom:14px}table{font-size:13px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}}
+</style>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html">Who funds alongside DDF?</a><a href="index.html">← Back to the story</a></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="kick">Project notes · Data visualization · November 2026</div>
+    <h1>How I designed this project with Claude</h1>
+    <p class="lead">I set the direction and made the choices. Claude helped me read the reference, write the code and check every number.</p>
+    <p>The project moved in five steps, from understanding the reference to publishing the final story. The prompts below are the key ones, lightly edited for clarity.</p>
+  </section>
+
+  <nav class="scroll" aria-label="Steps"><a href="#s1">1 · Understand</a><a href="#s2">2 · Concept</a><a href="#s3">3 · Build</a><a href="#s4">4 · Refine</a><a href="#s5">5 · Check</a><a href="#learned">Lessons</a></nav>
+
+  <div class="path">
+    <div class="pr" id="s1"><div class="when">Step 1 · Understand the reference</div>
+      <h3>Read before building.</h3>
+      <blockquote>Role: You are a data scientist and designer. Goal: Make a simple, easy to understand but compelling data visualization. Step 1: Understand what is happening in this reference page.</blockquote>
+      <p>The reference was the <a href="https://ddf-constellation.vercel.app/">DDF Funders Network</a>, a network chart of 80 funders who co-fund programs with the Doris Duke Foundation. Claude explained how it works and why it is hard to read. It shows about 80 labels at once and uses five encodings in one chart. Most importantly, its main insight is hidden: Arts and one $500M program carry most of the money.</p></div>
+
+    <div class="pr" id="s2"><div class="when">Step 2 · Set the concept</div>
+      <h3>An insight at every zoom, like flying into the universe.</h3>
+      <blockquote>Key ideas: 1. The visualization should have key insights on every zoom in. 2. Make it like a story narrative, like zooming into the universe.</blockquote>
+      <p>This became "The DDF Universe". DDF is the sun, each area is a galaxy, each program is a solar system and each partner is a planet. Each level answers one question and shows one headline. I chose a hybrid way to move through it: a guided scroll story first, then free click-to-zoom.</p></div>
+
+    <div class="pr" id="s3"><div class="when">Step 3 · Build the first version</div>
+      <h3>Exact data, fewer encodings.</h3>
+      <p>Claude read the data straight from the reference page's code, so nothing was retyped or estimated. We kept only three encodings. Colour shows the area. Galaxy and solar-system size shows program money. Planet size shows the partner's endowment. Programs with no amount became hollow rings, and partners with no endowment figure became faint planets.</p></div>
+
+    <div class="pr" id="s4"><div class="when">Step 4 · Refine the storyline</div>
+      <h3>A question, a timeline and numbered findings.</h3>
+      <blockquote>Apply the new storyline: open with a question, show how the network grew, then number the findings. Package it as an app page, a GitHub repo and a page on how I built it.</blockquote>
+      <p>After studying <a href="https://singhkulvinder.github.io/Data-Visualization---ddf-constellation/">another student's version</a> of the same assignment, I restructured the story into three parts:</p>
+      <ul>
+        <li><b>Opening:</b> the question "Who funds alongside the Doris Duke Foundation?"</li>
+        <li><b>Part 1 · Growth:</b> four events that explain why the network grew (2008, 2020, 2021–24, 2025–26).</li>
+        <li><b>Part 2 · Findings:</b> six numbered findings, each with one headline and a small bar chart, because bars are easier to compare than circles.</li>
+        <li><b>Part 3 · Explore:</b> click to zoom, search a funder and compare two funders.</li>
+      </ul></div>
+
+    <div class="pr" id="s5"><div class="when">Step 5 · Check and publish</div>
+      <h3>Test every screen and every number.</h3>
+      <p>Claude tested the page at desktop and phone sizes and fixed what broke. For example, the growth animation first showed every program at once, and the opening text covered the chart on phones. A script, <code>data/verify.py</code>, recomputes all 30 numbers in the story. It caught one mistake before publishing: 23 partners have an endowment figure, not 24.</p></div>
+  </div>
+
+  <h2>Key numbers and how they are computed</h2>
+  <table class="stack">
+    <thead><tr><th>Headline number</th><th>Value</th><th>How it is computed</th></tr></thead>
+    <tbody>
+      <tr><td>Known program money</td><td>$756M</td><td>Sum of the 11 programs with a stated total</td></tr>
+      <tr><td>Arts share of money</td><td>74%</td><td>$558.1M ÷ $755.7M</td></tr>
+      <tr><td>Humanity AI share</td><td>66% of all; 90% of Arts</td><td>$500M ÷ $755.7M; $500M ÷ $558.1M</td></tr>
+      <tr><td>Humanity AI partner endowments</td><td>$43.6B (about 20× DDF)</td><td>Sum of 9 partners ÷ DDF's $2.19B</td></tr>
+      <tr><td>Partners who joined only once</td><td>69 of 80</td><td>Count of partners in exactly one program</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Program totals are shared by all funders; they are not DDF's own gifts.</p>
+
+  <h2 id="learned">What I learned</h2>
+  <ul>
+    <li><b>Understand before you build.</b> Asking only for an explanation first made every later choice easier.</li>
+    <li><b>A few strong ideas shape everything.</b> "Insight at every zoom" and "zoom into the universe" guided the whole design.</li>
+    <li><b>Peers sharpen the story.</b> A question-style opening and numbered findings made my story clearer.</li>
+    <li><b>Check numbers with code.</b> The verify script caught a mistake that I would have published.</li>
+  </ul>
+  <p><b>My role:</b> I chose the reference, set the goals, picked between options, steered the storyline and reviewed the results. <b>Claude's role:</b> It read the data, proposed designs, wrote the code, ran the tests and checked the numbers.</p>
+
+  <footer>Data: DDF Funders Network, research as of Nov 12, 2026 · Built with D3.js · <a href="index.html">Back to the story</a></footer>
+</main>
+<script>
+{for(const c of document.querySelectorAll('.stack td')){c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent}}
+</script>
+</body>
+</html>

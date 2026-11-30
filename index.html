@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Funds Alongside DDF?</title>
+<meta name="description" content="A zoomable visual story of the 80 funders who co-fund programs with the Doris Duke Foundation, 2008–2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm night-sky narrator; one plain finding per stop.
+   IDEA: a planetarium flight — zoom from the whole universe down to single planets.
+   PICTURE: DDF as a sun, 4 areas as galaxies, programs as solar systems, partners as planets.
+   COLOUR and TYPE: deep space ground; four area colours; Sora headings, Inter body.
+   LAYOUT: fixed top bar; sticky full-screen sky; story cards scroll on the left (bottom on phones); then free exploring. */
+:root{color-scheme:dark;--bg:#060914;--ink:#eef1fb;--mute:#a3abc6;--card:rgba(13,18,38,.88);--line:rgba(255,255,255,.12);
+--arts:#ff5d8f;--child:#ffc145;--env:#3ddc97;--med:#5cc8ff;--sun:#fff1bf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sun)}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(23px,2.5vw,30px)}
+p{margin:0 0 10px;color:var(--mute)}p b{color:var(--ink);font-weight:600}
+.skip{position:fixed;left:12px;top:-60px;z-index:20;background:var(--sun);color:#060914;padding:10px 14px;border-radius:8px;font-weight:600}
+.skip:focus{top:12px}
+#top{position:fixed;top:0;left:0;right:0;z-index:10;height:52px;display:flex;align-items:center;gap:18px;padding:0 max(3vw,14px);background:linear-gradient(#060914,rgba(6,9,20,.75));border-bottom:1px solid var(--line)}
+#top .brand{font:600 15px Sora,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+#top nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+#top nav a,#top nav button{font:500 14px Inter,sans-serif;color:var(--mute);text-decoration:none;background:none;border:0;padding:8px 10px;border-radius:8px;white-space:nowrap;cursor:pointer;min-height:40px}
+#top nav a:hover,#top nav button:hover,#top nav .cur{color:var(--ink);background:rgba(255,255,255,.07)}
+#viz{position:fixed;inset:0;z-index:0}
+#viz svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lbl{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl div{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:13px;color:var(--ink);text-shadow:0 1px 3px #000,0 0 8px #000;opacity:0;transition:opacity .4s}
+.lbl div.on{opacity:1}
+.lbl div.g{font:600 17px Sora,sans-serif}.lbl div.g small{display:block;text-align:center;font:500 13px Inter,sans-serif;color:var(--mute)}
+.lbl div.p{font-weight:600;font-size:14px}
+.lbl div.s{font:600 15px Sora,sans-serif;color:var(--sun)}
+.n{transition:opacity .6s}
+#world.dim .n:not(.hi){opacity:.1}
+#world .future{opacity:.03!important}
+.arc{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:5 5;opacity:0;transition:opacity .6s;vector-effect:non-scaling-stroke}
+.arc.on{opacity:.85}
+.ring{vector-effect:non-scaling-stroke}
+body.explore .clk{cursor:pointer}
+#crumb{position:fixed;top:62px;right:16px;z-index:5;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-end;max-width:calc(100% - 32px);font-size:14px}
+#crumb button{font:inherit;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 12px;min-height:34px}
+#crumb button:last-child{color:var(--ink);border-color:rgba(255,255,255,.35)}
+body.explore #crumb button{cursor:pointer}
+#crumb span{color:var(--mute)}
+#story{position:relative;z-index:2;pointer-events:none}
+.step{min-height:100vh;display:flex;align-items:center;padding:60px max(4vw,16px) 0}
+.card{pointer-events:auto;width:min(410px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 16px;backdrop-filter:blur(6px)}
+.step.first .card{background:none;border:0;backdrop-filter:none;width:min(440px,100%)}
+.step.first h1{font-size:clamp(32px,3.6vw,46px)}
+.kick{font-size:13px;color:var(--mute);margin-bottom:6px}
+.kick b{color:var(--sun);font-weight:600}
+.ctr{display:flex;gap:18px;margin:4px 0 12px;flex-wrap:wrap}.ctr div{font-size:13px;color:var(--mute)}.ctr b{display:block;font:600 24px Sora,sans-serif;color:var(--ink)}
+.bars{margin:12px 0}.bar{display:grid;grid-template-columns:minmax(0,128px) minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar i{display:block;height:10px;border-radius:5px;min-width:3px}.bar em{font-style:normal;text-align:right;color:var(--ink);white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.hint{font-size:13px;color:var(--mute);margin-top:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.go{font:600 15px Inter,sans-serif;color:#060914;background:var(--sun);border:0;border-radius:24px;padding:11px 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ghost{font:500 15px Inter,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:24px;padding:11px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.small{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+:focus-visible{outline:3px solid var(--med);outline-offset:2px}
+#panel{position:fixed;left:16px;bottom:16px;z-index:4;width:min(390px,calc(100% - 32px));display:none;max-height:calc(100vh - 80px);overflow:auto}
+body.explore #panel{display:block}
+#panel .card{width:100%}
+#panel h2{font-size:22px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+input,select{font:16px Inter,sans-serif;color:var(--ink);background:#0b1024;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px;flex:1}
+#legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:var(--mute);margin-top:10px}
+#cmp{margin-top:8px}
+#cmp ul{margin:4px 0 8px;padding-left:18px;color:var(--mute);font-size:14px}
+#tip{position:fixed;z-index:6;pointer-events:none;background:#0d1226;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;opacity:0;transition:opacity .15s;max-width:240px}
+#sources{position:relative;z-index:3;background:var(--bg);border-top:1px solid var(--line);padding:clamp(28px,4vw,56px) max(5vw,16px)}
+#sources .in{max-width:1100px;margin:0 auto}
+#sources ul{color:var(--mute);padding-left:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td.num{text-align:right;white-space:nowrap}
+footer{position:relative;z-index:3;background:var(--bg);padding:18px max(5vw,16px) 28px;font-size:13px;color:var(--mute);text-align:center}
+body.explore #story,body.explore #sources,body.explore footer{display:none}
+@media(max-width:900px){
+ .step{align-items:flex-end;padding-bottom:5vh}
+ .card{width:100%;padding:16px 16px 10px}
+ .step.first .card{background:var(--card);border:1px solid var(--line);backdrop-filter:blur(6px)}
+ #crumb{top:58px;right:10px;font-size:13px}
+ #top .brand{display:none}
+ #top nav{margin-left:0}
+ #top nav a,#top nav button{padding:8px 7px;font-size:13px}
+}
+@media(max-width:600px){.lbl div.g{font-size:14px}.lbl div.g small{font-size:11px}.lbl div.s{display:none}.lbl div{font-size:12px}
+ .card .bars .bar:nth-child(n+6){display:none}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.n,.lbl div,.arc{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#explore" id="skip">Skip the story and explore</a>
+<header id="top">
+  <a class="brand" href="#intro">Who funds alongside DDF?</a>
+  <nav aria-label="Sections">
+    <a href="#growth" data-nav="growth">1 · Growth</a>
+    <a href="#findings" data-nav="findings">2 · Findings</a>
+    <button id="navExplore" data-nav="explore">3 · Explore</button>
+    <a href="#sources">Data</a>
+    <a href="how-claude-helped.html">How I built this</a>
+  </nav>
+</header>
+<div id="viz">
+  <svg id="sky" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <svg id="map" role="img" aria-label="DDF co-funding universe: DDF as a sun, four areas as galaxies, programs as solar systems and partner funders as planets">
+    <defs><radialGradient id="sunG"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff1bf"/><stop offset="1" stop-color="#fff1bf" stop-opacity="0"/></radialGradient></defs>
+    <g id="world"></g>
+  </svg>
+  <div class="lbl" id="labels"></div>
+</div>
+<nav id="crumb" aria-label="Where you are"></nav>
+<div id="tip"></div>
+
+<main id="story">
+  <section class="step first" id="intro" data-step="intro"><div class="card">
+    <div class="kick">A visual story · 2008–2026</div>
+    <h1>Who funds alongside the Doris Duke Foundation?</h1>
+    <p>DDF does not fund alone. <b>80 other funders</b> have joined it in <b>13 programs</b>.</p>
+    <p>Here DDF is the sun. Each area is a galaxy, each program is a solar system and each partner is a planet. Planet size shows the partner's endowment.</p>
+    <div class="btns"><a class="go" href="#growth">Start the story ↓</a><button class="ghost" id="skip2">Skip to explore</button></div>
+  </div></section>
+
+  <section class="step" id="growth" data-step="g1"><div class="card">
+    <div class="kick"><b>Part 1 · Growth</b> · 2008</div>
+    <h2>It began with one fund.</h2>
+    <div class="ctr"><div><b class="cy">2008</b>year</div><div><b class="cp">1</b>programs</div><div><b class="cf">1</b>partners</div></div>
+    <p>DDF and Mellon started the MAP Fund, a regranting fund for new performance work. For eleven years, Mellon was DDF's only co-funder in this network.</p>
+  </div></section>
+
+  <section class="step" data-step="g2"><div class="card">
+    <div class="kick"><b>Part 1 · Growth</b> · 2019–2020</div>
+    <h2>The pandemic brought a crowd.</h2>
+    <div class="ctr"><div><b class="cy">2020</b>year</div><div><b class="cp">4</b>programs</div><div><b class="cf">46</b>partners</div></div>
+    <p>Artist Relief, an emergency fund for artists hit by COVID-19, and the Mosaic Network and Fund launched in 2020. Together they drew <b>44 new partners in that year alone</b>.</p>
+  </div></section>
+
+  <section class="step" data-step="g3"><div class="card">
+    <div class="kick"><b>Part 1 · Growth</b> · 2021–2024</div>
+    <h2>New galaxies formed.</h2>
+    <div class="ctr"><div><b class="cy">2024</b>year</div><div><b class="cp">9</b>programs</div><div><b class="cf">74</b>partners</div></div>
+    <p>DDF brought partners into medical research (2021 and 2024), Indigenous-led conservation and foster care (2023), and child welfare prevention (2024).</p>
+  </div></section>
+
+  <section class="step" data-step="g4"><div class="card">
+    <div class="kick"><b>Part 1 · Growth</b> · 2025–2026</div>
+    <h2>Then came Humanity AI.</h2>
+    <div class="ctr"><div><b class="cy">2026</b>year</div><div><b class="cp">13</b>programs</div><div><b class="cf">80</b>partners</div></div>
+    <p>In 2025, DDF joined a <b>$500M coalition</b> to shape a people-centred future for AI. Two arts-and-technology programs followed in 2026.</p>
+  </div></section>
+
+  <section class="step" id="findings" data-step="f1"><div class="card">
+    <div class="kick"><b>Part 2 · Finding 1</b> · The universe</div>
+    <h2>Arts is the giant galaxy.</h2>
+    <p>Galaxy size shows known program money. <b>Arts holds 74% of the $756M</b> and 53 of the 80 partners.</p>
+    <div class="bars" id="b1"></div>
+    <p class="small">Medical Research has 10 partners but only $12.1M known.</p>
+  </div></section>
+
+  <section class="step" data-step="f2"><div class="card">
+    <div class="kick"><b>Part 2 · Finding 2</b> · The Arts galaxy</div>
+    <h2>One program holds two-thirds of all the money.</h2>
+    <p><b>Humanity AI's $500M</b> is 90% of Arts money and 66% of all known co-funding.</p>
+    <div class="bars" id="b2"></div>
+    <p class="small">These are total program sizes shared by all funders. They are not DDF's own gifts.</p>
+  </div></section>
+
+  <section class="step" data-step="f3"><div class="card">
+    <div class="kick"><b>Part 2 · Finding 3</b> · The Arts galaxy</div>
+    <h2>Crowds join the smallest funds.</h2>
+    <p>Mosaic was less than 1% the size of Humanity AI. Yet it drew <b>25 partners</b>, almost three times as many.</p>
+    <div class="bars" id="b3"></div>
+    <p class="small">Small funds let many modest funders take part.</p>
+  </div></section>
+
+  <section class="step" data-step="f4"><div class="card">
+    <div class="kick"><b>Part 2 · Finding 4</b> · The Humanity AI system</div>
+    <h2>Nine partners. $43.6 billion in endowments.</h2>
+    <p>Together, Humanity AI's partners hold about <b>20 times</b> DDF's own $2.2B endowment.</p>
+    <div class="bars" id="b4"></div>
+  </div></section>
+
+  <section class="step" data-step="f5"><div class="card">
+    <div class="kick"><b>Part 2 · Finding 5</b> · The planets</div>
+    <h2>Ford and Mellon keep coming back.</h2>
+    <p><b>Each joins 5 of DDF's 13 programs</b>, and all 10 of those seats are in Arts. No other partner joins more than 3.</p>
+    <div class="bars" id="b5"></div>
+  </div></section>
+
+  <section class="step" data-step="f6"><div class="card">
+    <div class="kick"><b>Part 2 · Finding 6</b> · The whole universe</div>
+    <h2>The network is wide but shallow.</h2>
+    <p><b>69 of the 80 partners joined only once.</b> Only Hewlett and Packard cross from one galaxy into another (dashed lines).</p>
+    <div class="bars" id="b6"></div>
+  </div></section>
+
+  <section class="step" id="explore-step" data-step="end"><div class="card">
+    <div class="kick"><b>Part 3 · Your turn</b></div>
+    <h2>Now explore on your own.</h2>
+    <p>Search for a funder, click a galaxy, a solar system or a planet, and compare two funders side by side. Each stop shows its key fact.</p>
+    <div class="btns"><button class="go" id="explore">Explore freely</button><a class="ghost" href="#sources">Data and sources</a></div>
+  </div></section>
+</main>
+
+<section id="sources">
+  <div class="in">
+    <h2>Data, sources and limits</h2>
+    <p>The data comes from the <a href="https://ddf-constellation.vercel.app/">DDF Funders Network</a> page (research as of Nov 12, 2026). It covers 13 multi-funder programs in which DDF is a named funder, and 80 distinct partner organisations. The same data is in <code>data/ddf_network.json</code>, and <code>data/verify.py</code> recomputes every number in this story.</p>
+    <ul>
+      <li><b>Program total is not a gift.</b> Each amount is the announced size of the whole program, shared by all its funders. It means different things by program: a pledge, a first round or a cumulative total.</li>
+      <li><b>Two programs have no known amount.</b> They count toward partner numbers but not money totals, and they appear as hollow rings.</li>
+      <li><b>Endowments are patchy.</b> A figure exists for 23 of the 80 partners (FY23 assets under management, or 2023–24 total assets from tax filings). The rest are faint planets. Nothing was estimated.</li>
+      <li><b>Years are announcement years</b>, not the years money moved.</li>
+      <li><b>Not a complete record.</b> Partnerships without a public announcement naming DDF are missing.</li>
+    </ul>
+    <div class="scroll"><table class="stack" id="srcTable"><thead><tr><th>Program</th><th>Year</th><th>Area</th><th>Partners</th><th>Program total</th><th>What the total means</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+<footer>Built with D3.js · Data: DDF Funders Network, Nov 2026 · <a href="how-claude-helped.html">How I built this with Claude</a></footer>
+
+<aside id="panel" aria-live="polite"><div class="card">
+  <div class="row" style="margin-top:0"><input id="search" list="funders" placeholder="Search a funder…" aria-label="Search a funder"><datalist id="funders"></datalist></div>
+  <div class="kick" id="pk">Explore</div>
+  <h2 id="ph"></h2>
+  <p id="pb"></p>
+  <div id="cmpBox" hidden><div class="row"><select id="cmpSel" aria-label="Compare with another funder"></select></div><div id="cmp"></div></div>
+  <div class="row"><button class="ghost" id="back" style="padding:6px 14px;min-height:38px">← Zoom out</button><button class="ghost" id="replay" style="padding:6px 14px;min-height:38px">Replay story</button><button class="ghost" id="toSrc" style="padding:6px 14px;min-height:38px">Data</button></div>
+  <div id="legend"></div>
+</div></aside>
+
+<script type="application/json" id="ddf-data">{"source":"DDF Funders Network (https://ddf-constellation.vercel.app/), research as of Nov 12, 2026","notes":"amount = announced total program size in $M, shared by all funders; null = not found. endowments in $B (FY23 AUM or 2023-24 total assets); missing = not found.","programs":[{"name":"Humanity AI","area":"Arts","year":2025,"amount":500,"basis":"$500M coalition commitment over five years","source":"https://www.macfound.org/press/press-releases/humanity-ai-commits-500-million-to-build-a-people-centered-future-for-ai","partners":["Ford","Lumina","Kapor","MacArthur","Mellon","Mozilla","Omidyar","Packard","Siegel Endowment"]},{"name":"Artists Make Technology","area":"Arts","year":2026,"amount":11,"basis":"$11M three-year initiative; $6.5M committed at launch","source":"https://www.dorisduke.org/news/doris-duke-foundation-and-mozilla-foundation-announce-usd6-5m-commitment-to-ensure-performing-artists-are-at-the-center-of-technology-innovation","partners":["Mozilla","Hewlett","Ford","MacArthur","Omidyar"]},{"name":"DDF + Ford tech grants","area":"Arts","year":2026,"amount":4,"basis":"More than $4M over five years","source":"https://www.americantheatre.org/2026/07/06/duke-partners-with-ford-to-fund-performing-arts-tech-innovation/","partners":["Ford"]},{"name":"Mosaic Network and Fund","area":"Arts","year":2020,"amount":4.5,"basis":"First-round grants in 2020","source":"https://thenytrust.org/collaborative-fund/mosaic-network-and-fund","partners":["Mellon","Ford","Bloomberg","Surdna","Howard Gilman","Booth Ferris","Lambent","Altman","Laurie M. Tisch Fund","Miranda Family Fund","NY Community Trust","Lily Auchincloss","Matisse Foundation","Nathan Cummings","Deutsche Bank Americas","Mertz Gilmore","Stavros Niarchos","Rockefeller Brothers","Cullman Foundation","Grantmakers in the Arts","David Rockefeller Fund","Harman Family","MacKenzie Scott","Jerome","Dreyfus Foundation"]},{"name":"Artist Relief","area":"Arts","year":2020,"amount":10,"basis":"Initial $10M COVID relief fund","source":"https://www.joanmitchellfoundation.org/uploads/pdf/Artist-Relief_Press-Release-20200408.pdf","partners":["Ford","Mellon","Warhol Foundation","Mike Kelley Foundation","de Kooning Foundation","7G","Gottlieb Foundation","Amazon Literary","Arison Arts","Emily Hall Tremaine","Frankenthaler","Jerome","Joan Mitchell","Kraus Family","Knight","Neiman Foundation","Metabolic Studio","Pritzker Pucker","Salomon Family","Rauschenberg Foundation","Hostetler-Wrigley","Teiger Foundation","Wallace Foundation"]},{"name":"MAP Fund","area":"Arts","year":2008,"amount":28.6,"basis":"Cumulative DDF and Mellon regranting since 2008","source":"https://mapfund.org/about/history","partners":["Mellon"]},{"name":"National Dance Project","area":"Arts","year":2025,"amount":null,"basis":"Reported in 2025; amount not found","source":null,"partners":["Mellon"]},{"name":"Tribal Nations Conservation Pledge","area":"Environment","year":2023,"amount":102.5,"basis":"$102.5M pledge over five years; DDF's share is about $32M","source":"https://www.philanthropy.com/article/15-grant-makers-pool-102-5-million-for-indigenous-led-conservation-efforts","partners":["Alaska Conservation","Christensen Fund","Decolonizing Wealth","Moore","Grousemont","J.M. Kaplan Fund","Packard","Resources Legacy Fund","Re:wild","Walton Family","Water Foundation","Wilburforce","Hewlett","Wyss"]},{"name":"Catalyst Fund","area":"Environment","year":2019,"amount":2.5,"basis":"Fund total reported with the 2019 grants","source":"https://landscapeconservation.org/wp-content/uploads/2017/12/Catalyst-Fund_2019-Grants-Descriptions_Final.pdf","partners":["Hewlett"]},{"name":"OPT-In for Families","area":"Child Well-being","year":2024,"amount":33,"basis":"$33M over three years","source":"https://dorisduke.org/news/doris-duke-foundation-launches-new-opt-in-for-families-initiative-to-refocus-the-child-welfare-system-on-prevention","partners":["Duke Endowment","Aviv"]},{"name":"Think of Us","area":"Child Well-being","year":2023,"amount":47.5,"basis":"Audacious Project award in 2023","source":"https://www.insidephilanthropy.com/home/2024/5/22/seven-funders-working-to-improve-child-welfare-and-foster-care","partners":["Casey","Hilton","Aviv","Audacious Project"]},{"name":"Health Research Pathways Collective","area":"Medical Research","year":2024,"amount":null,"basis":"Launched 2024; amount not found","source":"https://www.dorisduke.org/news--insights/articles/revisiting-research-pathways","partners":["American Cancer Society","American Heart Assoc.","Burroughs Wellcome","Dana Foundation","Donaghue","Robertson","Susan G. Komen"]},{"name":"COVID-19 Clinical Scientists Fund","area":"Medical Research","year":2021,"amount":12.1,"basis":"First round of grants to 22 medical schools","source":"https://www.dorisduke.org/siteassets/news--insights/2021-press-releases/11.16.21-covid19-frcs-press-release.pdf","partners":["American Heart Assoc.","Burroughs Wellcome","Templeton","Rita Allen","Walder"]}],"endowments":{"DDF":2.19,"Ford":15.8,"Hewlett":13.34,"MacArthur":8.68,"Moore":8.77,"Packard":8.33,"Mellon":8.11,"Hilton":7.1,"Duke Endowment":5.02,"Casey":3.44,"Templeton":3.4,"Wyss":2.45,"Lumina":1.45,"Rockefeller Brothers":1.41,"Surdna":1.2,"Siegel Endowment":0.57,"Nathan Cummings":0.48,"Omidyar":0.39,"Warhol Foundation":0.36,"Altman":0.29,"Robertson":0.28,"Frankenthaler":0.17,"Mozilla":0.12,"Kapor":0.12}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+const RAW=JSON.parse(document.getElementById("ddf-data").textContent);
+const E=RAW.endowments;
+const P=RAW.programs.map(p=>({n:p.name,pr:p.area,yr:p.year,amt:p.amount,basis:p.basis,src:p.source,f:p.partners}));
+const AREAS=[
+ {id:"Arts",c:"var(--arts)",hex:"#ff5d8f",ins:"Arts holds 74% of all known money and 53 of the 80 partners. Humanity AI alone is 90% of it."},
+ {id:"Environment",c:"var(--env)",hex:"#3ddc97",ins:"One pledge drives this galaxy. The Tribal Nations Conservation Pledge is $102.5M of the $105M, with 14 partners."},
+ {id:"Child Well-being",c:"var(--child)",hex:"#ffc145",ins:"Small but focused: 5 partners, 2 programs and $80.5M. Aviv is the only partner in both programs."},
+ {id:"Medical Research",c:"var(--med)",hex:"#5cc8ff",ins:"Ten partners but only $12.1M known. One of its two programs has no published amount."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fM=a=>a==null?"not found":"$"+(a%1?a.toFixed(1):a)+"M";
+const fE=v=>v==null?"not found":v>=1?"$"+(+v.toFixed(v>=10?1:2))+"B":"$"+Math.round(v*1000)+"M";
+const areaOf=id=>AREAS.find(a=>a.id===id);
+const TOTAL=P.reduce((s,p)=>s+(p.amt||0),0);
+
+/* ---------- Geometry: planets -> systems -> galaxies -> universe ---------- */
+let uid=0;
+const progs=P.map(p=>{
+  const pl=p.f.map(name=>({type:"f",name,e:E[name]??null,r:(E[name]!=null?4+10*Math.sqrt(E[name]/16):3.2)}));
+  pl.sort((a,b)=>b.r-a.r);
+  const tmp=pl.map(d=>({r:d.r+1.6,d}));d3.packSiblings(tmp);
+  tmp.forEach(t=>{t.d.x=t.x;t.d.y=t.y});
+  const enc=d3.packEnclose(tmp);
+  const T=p.amt!=null?14*Math.sqrt(p.amt):30;
+  const s=(T*0.72)/enc.r;
+  pl.forEach(d=>{d.x=(d.x-enc.x)*s;d.y=(d.y-enc.y)*s;d.r*=s});
+  return {type:"p",...p,r:T,planets:pl};
+});
+const galaxies=AREAS.map(a=>{
+  const ps=progs.filter(p=>p.pr===a.id).sort((x,y)=>y.r-x.r);
+  const tmp=ps.map(p=>({r:p.r+12,p}));d3.packSiblings(tmp);
+  const enc=d3.packEnclose(tmp);
+  ps.forEach((p,i)=>{p.lx=tmp[i].x-enc.x;p.ly=tmp[i].y-enc.y});
+  const money=ps.reduce((s,p)=>s+(p.amt||0),0);
+  const fs=new Set();ps.forEach(p=>p.f.forEach(x=>fs.add(x)));
+  return {type:"g",...a,progs:ps,r:enc.r+18,money,nf:fs.size};
+});
+const sun={type:"s",name:"Doris Duke Foundation",r:46};
+{const arts=galaxies[0],others=galaxies.slice(1);
+ arts.x=0;arts.y=0;sun.x=arts.r+sun.r+70;sun.y=0;
+ const ang=[-60,10,80],cx=sun.x;
+ others.forEach((g,i)=>{const d=sun.r+g.r+(i===2?190:120),a=ang[i]*Math.PI/180;g.x=cx+d*Math.cos(a);g.y=d*Math.sin(a)});
+ for(let i=0;i<others.length;i++){const A=others[i];[arts,sun].forEach(F=>{const dx=A.x-F.x,dy=A.y-F.y,dd=Math.hypot(dx,dy),m=A.r+F.r+70;if(dd<m){A.x+=dx/dd*(m-dd);A.y+=dy/dd*(m-dd)}})}
+ for(let k=0;k<200;k++)for(let i=0;i<others.length;i++)for(let j=i+1;j<others.length;j++){const A=others[i],B=others[j],dx=B.x-A.x,dy=B.y-A.y,dd=Math.hypot(dx,dy),m=A.r+B.r+40;if(dd<m){const u=(m-dd)/2/dd;A.x-=dx*u;A.y-=dy*u;B.x+=dx*u;B.y+=dy*u}}
+}
+galaxies.forEach(g=>g.progs.forEach(p=>{p.x=g.x+p.lx;p.y=g.y+p.ly;p.g=g;p.planets.forEach(d=>{d.x+=p.x;d.y+=p.y;d.p=p;d.id="f"+(uid++)})}));
+const uni=(()=>{const e=d3.packEnclose([...galaxies,sun].map(c=>({x:c.x,y:c.y,r:c.r})));return {type:"u",x:e.x,y:e.y,r:e.r}})();
+const planets=progs.flatMap(p=>p.planets);
+const byName=n=>planets.filter(d=>d.name===n);
+const NAMES=[...new Set(planets.map(d=>d.name))].sort((a,b)=>a.localeCompare(b));
+const nProg=n=>byName(n).length;
+
+/* ---------- Draw ---------- */
+const svg=d3.select("#map"),world=d3.select("#world"),labels=document.getElementById("labels");
+{const sky=d3.select("#sky");const rnd=d3.randomLcg(7);
+ for(let i=0;i<340;i++)sky.append("circle").attr("cx",rnd()*1000).attr("cy",rnd()*1000).attr("r",rnd()<.92?.6+rnd()*.7:1.4+rnd()).attr("fill","#fff").attr("opacity",.15+rnd()*.6);}
+const gL=world.append("g"),gG=world.append("g"),gP=world.append("g"),gF=world.append("g"),gA=world.append("g"),gS=world.append("g");
+galaxies.forEach(g=>gL.append("line").attr("class","n ring").attr("x1",sun.x).attr("y1",sun.y).attr("x2",g.x).attr("y2",g.y).attr("stroke",g.hex).attr("stroke-opacity",.25).attr("stroke-width",1.2).datum({type:"link",g}));
+gG.selectAll("circle").data(galaxies).join("circle").attr("class","n ring clk").attr("cx",d=>d.x).attr("cy",d=>d.y).attr("r",d=>d.r)
+  .attr("fill",d=>d.hex).attr("fill-opacity",.07).attr("stroke",d=>d.hex).attr("stroke-opacity",.35).attr("stroke-width",1.2);
+gP.selectAll("circle").data(progs).join("circle").attr("class","n ring clk").attr("cx",d=>d.x).attr("cy",d=>d.y).attr("r",d=>d.r)
+  .attr("fill",d=>d.amt==null?"none":areaOf(d.pr).hex).attr("fill-opacity",.1).attr("stroke",d=>areaOf(d.pr).hex)
+  .attr("stroke-width",1.4).attr("stroke-dasharray",d=>d.amt==null?"4 4":null).attr("stroke-opacity",.8);
+gF.selectAll("circle").data(planets).join("circle").attr("class","n clk").attr("cx",d=>d.x).attr("cy",d=>d.y).attr("r",d=>d.r)
+  .attr("fill",d=>areaOf(d.p.pr).hex).attr("fill-opacity",d=>d.e==null?.35:.95);
+gS.append("circle").attr("cx",sun.x).attr("cy",sun.y).attr("r",sun.r*2.6).attr("fill","url(#sunG)").attr("opacity",.55).attr("class","n hi");
+gS.append("circle").attr("cx",sun.x).attr("cy",sun.y).attr("r",sun.r).attr("fill","#fff6d8").attr("class","n hi");
+const arcs=[];["Hewlett","Packard"].forEach(n=>{const L=byName(n);for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a.p.pr===b.p.pr)continue;const mx=(a.x+b.x)/2,my=(a.y+b.y)/2-Math.hypot(b.x-a.x,b.y-a.y)*.25;arcs.push(gA.append("path").attr("class","arc").attr("d",`M${a.x},${a.y}Q${mx},${my} ${b.x},${b.y}`))}});
+gG.selectAll("circle").each(function(d){d.el=this});gP.selectAll("circle").each(function(d){d.el=this});gF.selectAll("circle").each(function(d){d.el=this});
+gL.selectAll("line").each(function(d){d.g.linkEl=this});
+const LB=[];
+function addLabel(o,cls,html){const el=document.createElement("div");el.className=cls;el.innerHTML=html;labels.appendChild(el);const L={o,el,on:false};LB.push(L);o.lab=L}
+addLabel(sun,"s","Doris Duke Foundation");
+galaxies.forEach(g=>addLabel(g,"g",`${esc(g.id)}<small>${fM(Math.round(g.money*10)/10)} · ${g.nf} partners</small>`));
+progs.forEach(p=>addLabel(p,"p",`${esc(p.n)} <span style="color:var(--mute);font-weight:500">${p.amt==null?"no amount":fM(p.amt)}</span>`));
+planets.forEach(d=>addLabel(d,"",esc(d.name)));
+let T=d3.zoomIdentity;
+function placeLabels(){for(const L of LB){if(!L.on)continue;const o=L.o,x=T.applyX(o.x),y=T.applyY(o.y)-o.r*T.k-6;L.el.style.left=x+"px";L.el.style.top=y+"px"}}
+function showLabels(list){const s=new Set(list);for(const L of LB){const on=s.has(L.o);if(on!==L.on){L.on=on;L.el.classList.toggle("on",on)}}placeLabels()}
+const zoom=d3.zoom().scaleExtent([.15,400]).on("zoom",e=>{T=e.transform;world.attr("transform",T);placeLabels();d3.select("#sky").attr("transform",`translate(${T.x*.01},${T.y*.01})`)});
+svg.call(zoom.transform,d3.zoomIdentity);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let exploring=false;
+function focus(o,fill=.42){
+  const W=innerWidth,H=innerHeight-52,top=52,wide=W>900;
+  let cx=W/2,cy=top+H/2,rw=W,rh=H;
+  if(!exploring&&wide){cx=W*.66;rw=W*.62}
+  else if(!exploring){cy=top+H*.3;rh=H*.55}
+  else if(wide){cx=W*.62;rw=W*.72}else{cy=top+H*.3;rh=H*.55}
+  const k=Math.min(rw,rh)*fill/o.r;
+  const t=d3.zoomIdentity.translate(cx,cy).scale(k).translate(-o.x,-o.y);
+  svg.interrupt().transition().duration(reduce?0:1400).ease(d3.easeCubicInOut).call(zoom.transform,t);
+}
+function hi(list){const w=document.getElementById("world");d3.selectAll("#world .n").classed("hi",false);gS.selectAll("circle").classed("hi",true);
+  if(!list){w.classList.remove("dim");return}w.classList.add("dim");list.forEach(o=>{if(o&&o.el)o.el.classList.add("hi")})}
+function crumb(parts){const c=document.getElementById("crumb");c.innerHTML="";parts.forEach((p,i)=>{if(i){const s=document.createElement("span");s.textContent="›";c.appendChild(s)}const b=document.createElement("button");b.textContent=p.t;b.onclick=()=>{if(exploring&&p.go)p.go()};c.appendChild(b)})}
+const progDesc=p=>[p.g,p,...p.planets];
+const galDesc=g=>[g,{el:g.linkEl},...g.progs.flatMap(progDesc)];
+
+/* ---------- Bars (computed from the data) ---------- */
+function bars(id,rows,color){const mx=Math.max(...rows.map(r=>r.v||0));document.getElementById(id).innerHTML=rows.map(r=>`<div class="bar"><span title="${esc(r.k)}">${r.dot?`<span class="dot" style="background:${r.dot}"></span>`:""}${esc(r.k)}</span><i style="width:${r.v?Math.max(1.5,r.v/mx*100):0}%;background:${r.c||color}"></i><em>${esc(r.t)}</em></div>`).join("")}
+bars("b1",galaxies.map(g=>({k:g.id,v:g.money,t:Math.round(g.money/TOTAL*100)+"%",c:g.c,dot:g.c})));
+const artsP=galaxies[0].progs.slice().sort((a,b)=>(b.amt||0)-(a.amt||0));
+bars("b2",artsP.map(p=>({k:p.n,v:p.amt,t:p.amt==null?"n/a":fM(p.amt)})),"var(--arts)");
+bars("b3",progs.slice().sort((a,b)=>b.f.length-a.f.length).slice(0,6).map(p=>({k:p.n,v:p.f.length,t:p.f.length+" · "+(p.amt==null?"n/a":fM(p.amt)),c:areaOf(p.pr).c})));
+const hai=progs.find(p=>p.n==="Humanity AI");
+bars("b4",hai.planets.map(d=>({k:d.name,v:d.e,t:fE(d.e)})),"var(--arts)");
+const counts=NAMES.map(n=>({n,c:nProg(n)})).sort((a,b)=>b.c-a.c);
+bars("b5",[...counts.slice(0,3).map(x=>({k:x.n,v:x.c,t:x.c+" programs"})),{k:"8 others",v:2,t:"2 each"}],"var(--sun)");
+const buckets=[1,2,3,5].map(c=>({c,n:counts.filter(x=>x.c===c).length}));
+bars("b6",buckets.map(b=>({k:`Joined ${b.c} program${b.c>1?"s":""}`,v:b.n,t:b.n+" partners"})),"var(--sun)");
+
+/* ---------- Growth timeline ---------- */
+let shownYear=2026,yearTimer=null;
+function setYear(y){
+  shownYear=y;
+  progs.forEach(p=>{const fut=p.yr>y;[p.el,...p.planets.map(d=>d.el)].forEach(el=>el.classList.toggle("future",fut))});
+  galaxies.forEach(g=>{const fut=!g.progs.some(p=>p.yr<=y);g.el.classList.toggle("future",fut);g.linkEl.classList.toggle("future",fut)});
+}
+function animateTo(y){clearInterval(yearTimer);if(reduce){setYear(y);return}
+  if(shownYear>y){setYear(2008)}
+  yearTimer=setInterval(()=>{if(shownYear>=y){clearInterval(yearTimer);return}setYear(shownYear+1)},180)}
+function clearYear(){clearInterval(yearTimer);shownYear=2026;d3.selectAll("#world .future").classed("future",false)}
+
+/* ---------- Story steps ---------- */
+const arts=galaxies[0];
+const C0=[{t:"Universe"}];
+const STEPS={
+  intro(){clearYear();hi(null);focus(uni,.40);showLabels([sun,...galaxies]);crumb(C0)},
+  g1(){hi(null);focus(uni,.46);showLabels([sun,progs.find(p=>p.n==="MAP Fund")]);crumb(C0);animateTo(2008)},
+  g2(){hi(null);focus(uni,.46);showLabels([sun,progs.find(p=>p.n==="Mosaic Network and Fund"),progs.find(p=>p.n==="Artist Relief")]);crumb(C0);animateTo(2020)},
+  g3(){hi(null);focus(uni,.46);showLabels([sun,...galaxies.slice(1)]);crumb(C0);animateTo(2024)},
+  g4(){hi(null);focus(uni,.46);showLabels([sun,hai]);crumb(C0);animateTo(2026)},
+  f1(){clearYear();hi(null);focus(uni,.46);showLabels([sun,...galaxies]);crumb(C0)},
+  f2(){clearYear();hi(progDesc(hai));focus(arts,.46);showLabels([hai]);crumb([...C0,{t:"Arts"}])},
+  f3(){clearYear();const ps=[progs.find(p=>p.n==="Mosaic Network and Fund"),progs.find(p=>p.n==="Artist Relief"),hai];hi(ps.flatMap(progDesc));focus(arts,.46);showLabels(ps);crumb([...C0,{t:"Arts"}])},
+  f4(){clearYear();hi(null);focus(hai,.44);showLabels(hai.planets);crumb([...C0,{t:"Arts"},{t:"Humanity AI"}])},
+  f5(){clearYear();const L=[...byName("Ford"),...byName("Mellon")];const ps=[...new Set(L.map(d=>d.p))];hi([arts,...L,...ps]);focus(arts,.46);showLabels([...L.filter(d=>d.p===hai),...ps.filter(p=>p!==hai)]);crumb([...C0,{t:"Arts"},{t:"Ford and Mellon"}])},
+  f6(){clearYear();const rep=counts.filter(x=>x.c>1).flatMap(x=>byName(x.n));hi([...galaxies,...rep]);focus(uni,.46);arcs.forEach(a=>a.classed("on",true));showLabels([...galaxies,...byName("Hewlett").filter(d=>d.p.n==="Tribal Nations Conservation Pledge"),...byName("Packard").filter(d=>d.p.n==="Tribal Nations Conservation Pledge")]);crumb([...C0,{t:"Repeat partners"}])},
+  end(){clearYear();hi(null);focus(uni,.46);showLabels([sun,...galaxies]);crumb(C0)}
+};
+let cur=null;
+const navMap={g1:"growth",g2:"growth",g3:"growth",g4:"growth",f1:"findings",f2:"findings",f3:"findings",f4:"findings",f5:"findings",f6:"findings",end:"explore"};
+function setNav(k){document.querySelectorAll("#top nav [data-nav]").forEach(a=>a.classList.toggle("cur",a.dataset.nav===k))}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!exploring){const s=e.target.dataset.step;if(s!==cur){cur=s;arcs.forEach(a=>a.classed("on",false));STEPS[s]();setNav(navMap[s])}}})},{rootMargin:"-45% 0px -45% 0px"});
+document.querySelectorAll(".step").forEach(s=>io.observe(s));
+
+/* ---------- Sources table ---------- */
+document.querySelector("#srcTable tbody").innerHTML=progs.slice().sort((a,b)=>a.yr-b.yr).map(p=>`<tr><td>${esc(p.n)}</td><td>${p.yr}</td><td><span class="dot" style="background:${areaOf(p.pr).c}"></span>${esc(p.pr)}</td><td class="num">${p.f.length}</td><td class="num">${fM(p.amt)}</td><td>${esc(p.basis)}</td><td>${p.src?`<a href="${esc(p.src)}" rel="noopener">link</a>`:"none found"}</td></tr>`).join("");
+document.querySelectorAll(".stack td").forEach(td=>{td.dataset.l=td.closest("table").rows[0].cells[td.cellIndex].textContent});
+
+/* ---------- Explore mode ---------- */
+const ph=document.getElementById("ph"),pb=document.getElementById("pb"),pk=document.getElementById("pk");
+const cmpBox=document.getElementById("cmpBox"),cmpSel=document.getElementById("cmpSel"),cmpOut=document.getElementById("cmp");
+document.getElementById("legend").innerHTML=AREAS.map(a=>`<span><span class="dot" style="background:${a.c}"></span>${esc(a.id)}</span>`).join("")+`<span>Hollow ring = no amount</span><span>Faint planet = endowment not found</span>`;
+document.getElementById("funders").innerHTML=NAMES.map(n=>`<option value="${esc(n)}"></option>`).join("");
+cmpSel.innerHTML=`<option value="">Compare with…</option>`+NAMES.map(n=>`<option>${esc(n)}</option>`).join("");
+let at={lvl:"u"};
+function panel(k,h,b){pk.textContent=k;ph.textContent=h;pb.innerHTML=b;cmpBox.hidden=at.lvl!=="f";cmpOut.innerHTML="";cmpSel.value=""}
+function goU(){at={lvl:"u"};hi(null);arcs.forEach(a=>a.classed("on",false));focus(uni,.44);showLabels([sun,...galaxies]);crumb([{t:"Universe",go:goU}]);
+  panel("The universe","80 partners. 13 programs. $756M.","Arts is the giant galaxy, with <b>74%</b> of known money. Click any galaxy to fly in, or search for a funder.")}
+function goG(g){at={lvl:"g",g};hi(galDesc(g));focus(g,.44);showLabels(g.progs);crumb([{t:"Universe",go:goU},{t:g.id,go:()=>goG(g)}]);
+  panel(`Galaxy · ${g.progs.length} programs`,g.id,esc(g.ins)+" Click a solar system to see its partners.")}
+function goP(p){at={lvl:"p",p};hi(progDesc(p));focus(p,.44);showLabels(p.planets.length<=10?p.planets:p.planets.slice(0,6));crumb([{t:"Universe",go:goU},{t:p.pr,go:()=>goG(p.g)},{t:p.n,go:()=>goP(p)}]);
+  const known=p.planets.filter(d=>d.e!=null);
+  let fact=known.length?`Its largest partner is <b>${esc(known[0].name)}</b> (${fE(known[0].e)}).`:"No partner endowments were found.";
+  if(p.planets.length>10)fact+=" The biggest 6 are labelled; hover the rest.";
+  panel(`Solar system · ${p.yr}`,p.n,`Program total <b>${fM(p.amt)}</b> with <b>${p.planets.length}</b> partner${p.planets.length>1?"s":""} besides DDF. ${fact}<br><span class="small">${esc(p.basis)}.</span>`)}
+function goF(d){at={lvl:"f",d};const L=byName(d.name);hi([...progDesc(d.p).filter(o=>o.type!=="f"),...L,...L.map(x=>x.p)]);focus(d.p,.44);showLabels([d,...L.map(x=>x.p).filter(x=>x!==d.p)]);
+  crumb([{t:"Universe",go:goU},{t:d.p.pr,go:()=>goG(d.p.g)},{t:d.p.n,go:()=>goP(d.p)},{t:d.name}]);
+  const ar=[...new Set(L.map(x=>x.p.pr))];
+  let fact=`Joins <b>${L.length}</b> DDF program${L.length>1?"s":""}: ${L.map(x=>esc(x.p.n)).join(", ")}.`;
+  if(ar.length>1)fact+=" It is one of only two partners that cross galaxies.";
+  else if(L.length===1)fact+=" Like 69 of the 80 partners, it joined only once.";
+  panel(`Planet · endowment ${fE(d.e)}`,d.name,fact)}
+function compare(a,b){const A=new Set(byName(a).map(x=>x.p.n)),B=new Set(byName(b).map(x=>x.p.n));
+  const both=[...A].filter(x=>B.has(x)),oa=[...A].filter(x=>!B.has(x)),ob=[...B].filter(x=>!A.has(x));
+  const li=xs=>xs.length?`<ul>${xs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p class="small">None</p>`;
+  cmpOut.innerHTML=`<p><b>Shared (${both.length})</b></p>${li(both)}<p><b>Only ${esc(a)}</b></p>${li(oa)}<p><b>Only ${esc(b)}</b></p>${li(ob)}`;
+  const L=[...byName(a),...byName(b)];hi([...L,...L.map(x=>x.p),...new Set(L.map(x=>x.p.g))]);
+  const ps=[...new Set(L.map(x=>x.p))];const o=d3.packEnclose(ps.map(p=>({x:p.x,y:p.y,r:p.r})));focus({x:o.x,y:o.y,r:o.r},.44);showLabels([byName(a)[0],byName(b)[0],...ps])}
+cmpSel.onchange=()=>{if(cmpSel.value&&at.lvl==="f")compare(at.d.name,cmpSel.value)};
+document.getElementById("search").addEventListener("change",e=>{const n=NAMES.find(x=>x.toLowerCase()===e.target.value.trim().toLowerCase());if(n){goF(byName(n)[0]);e.target.value=""}});
+document.getElementById("back").onclick=()=>{if(at.lvl==="f")goP(at.d.p);else if(at.lvl==="p")goG(at.p.g);else goU()};
+function enterExplore(){exploring=true;document.body.classList.add("explore");scrollTo({top:0,behavior:"instant"});clearYear();svg.call(zoom).on("dblclick.zoom",null);setNav("explore");goU()}
+function exitExplore(){exploring=false;document.body.classList.remove("explore");svg.on(".zoom",null);cur=null}
+["explore","navExplore","skip2"].forEach(id=>document.getElementById(id).onclick=enterExplore);
+document.getElementById("skip").onclick=e=>{e.preventDefault();enterExplore()};
+document.getElementById("replay").onclick=()=>{exitExplore();scrollTo({top:0,behavior:"instant"});STEPS.intro();cur="intro";setNav("")};
+document.getElementById("toSrc").onclick=()=>{exitExplore();document.getElementById("sources").scrollIntoView()};
+document.querySelectorAll('#top nav a[href^="#"],.brand').forEach(a=>a.addEventListener("click",()=>{if(exploring)exitExplore()}));
+gG.selectAll("circle").on("click",(e,g)=>{if(!exploring)return;e.stopPropagation();goG(g)});
+gP.selectAll("circle").on("click",(e,p)=>{if(!exploring)return;e.stopPropagation();if(at.lvl==="u")goG(p.g);else goP(p)});
+gF.selectAll("circle").on("click",(e,d)=>{if(!exploring)return;e.stopPropagation();if(at.lvl==="u")goG(d.p.g);else if(at.lvl==="g"&&at.g!==d.p.g)goG(d.p.g);else if(at.lvl==="g")goP(d.p);else goF(d)});
+svg.on("click",()=>{if(exploring)document.getElementById("back").click()});
+const tip=document.getElementById("tip");
+function tipOn(e,html){if(!exploring)return;tip.innerHTML=html;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-250)+"px";tip.style.top=(e.clientY+14)+"px"}
+function tipOff(){tip.style.opacity=0}
+gG.selectAll("circle").on("mousemove",(e,g)=>tipOn(e,`<b>${esc(g.id)}</b><br>${fM(Math.round(g.money*10)/10)} · ${g.nf} partners`)).on("mouseleave",tipOff);
+gP.selectAll("circle").on("mousemove",(e,p)=>tipOn(e,`<b>${esc(p.n)}</b><br>${fM(p.amt)} · ${p.planets.length} partners · ${p.yr}`)).on("mouseleave",tipOff);
+gF.selectAll("circle").on("mousemove",(e,d)=>tipOn(e,`<b>${esc(d.name)}</b><br>Endowment ${fE(d.e)} · ${nProg(d.name)} program${nProg(d.name)>1?"s":""}`)).on("mouseleave",tipOff);
+addEventListener("resize",()=>{if(exploring){({u:goU,g:()=>goG(at.g),p:()=>goP(at.p),f:()=>goF(at.d)})[at.lvl]()}else if(cur)STEPS[cur]()});
+if(location.hash==="#explore")enterExplore();else{STEPS.intro();cur="intro"}
+}
+</script>
+</body>
+</html>

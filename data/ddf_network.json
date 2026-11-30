@@ -1,0 +1,260 @@
+{
+ "source": "DDF Funders Network (https://ddf-constellation.vercel.app/), research as of Nov 12, 2026",
+ "notes": "amount = announced total program size in $M, shared by all funders; null = not found. endowments in $B (FY23 AUM or 2023-24 total assets); missing = not found.",
+ "programs": [
+  {
+   "name": "Humanity AI",
+   "area": "Arts",
+   "year": 2025,
+   "amount": 500,
+   "basis": "$500M coalition commitment over five years",
+   "source": "https://www.macfound.org/press/press-releases/humanity-ai-commits-500-million-to-build-a-people-centered-future-for-ai",
+   "partners": [
+    "Ford",
+    "Lumina",
+    "Kapor",
+    "MacArthur",
+    "Mellon",
+    "Mozilla",
+    "Omidyar",
+    "Packard",
+    "Siegel Endowment"
+   ]
+  },
+  {
+   "name": "Artists Make Technology",
+   "area": "Arts",
+   "year": 2026,
+   "amount": 11,
+   "basis": "$11M three-year initiative; $6.5M committed at launch",
+   "source": "https://www.dorisduke.org/news/doris-duke-foundation-and-mozilla-foundation-announce-usd6-5m-commitment-to-ensure-performing-artists-are-at-the-center-of-technology-innovation",
+   "partners": [
+    "Mozilla",
+    "Hewlett",
+    "Ford",
+    "MacArthur",
+    "Omidyar"
+   ]
+  },
+  {
+   "name": "DDF + Ford tech grants",
+   "area": "Arts",
+   "year": 2026,
+   "amount": 4,
+   "basis": "More than $4M over five years",
+   "source": "https://www.americantheatre.org/2026/07/06/duke-partners-with-ford-to-fund-performing-arts-tech-innovation/",
+   "partners": [
+    "Ford"
+   ]
+  },
+  {
+   "name": "Mosaic Network and Fund",
+   "area": "Arts",
+   "year": 2020,
+   "amount": 4.5,
+   "basis": "First-round grants in 2020",
+   "source": "https://thenytrust.org/collaborative-fund/mosaic-network-and-fund",
+   "partners": [
+    "Mellon",
+    "Ford",
+    "Bloomberg",
+    "Surdna",
+    "Howard Gilman",
+    "Booth Ferris",
+    "Lambent",
+    "Altman",
+    "Laurie M. Tisch Fund",
+    "Miranda Family Fund",
+    "NY Community Trust",
+    "Lily Auchincloss",
+    "Matisse Foundation",
+    "Nathan Cummings",
+    "Deutsche Bank Americas",
+    "Mertz Gilmore",
+    "Stavros Niarchos",
+    "Rockefeller Brothers",
+    "Cullman Foundation",
+    "Grantmakers in the Arts",
+    "David Rockefeller Fund",
+    "Harman Family",
+    "MacKenzie Scott",
+    "Jerome",
+    "Dreyfus Foundation"
+   ]
+  },
+  {
+   "name": "Artist Relief",
+   "area": "Arts",
+   "year": 2020,
+   "amount": 10,
+   "basis": "Initial $10M COVID relief fund",
+   "source": "https://www.joanmitchellfoundation.org/uploads/pdf/Artist-Relief_Press-Release-20200408.pdf",
+   "partners": [
+    "Ford",
+    "Mellon",
+    "Warhol Foundation",
+    "Mike Kelley Foundation",
+    "de Kooning Foundation",
+    "7G",
+    "Gottlieb Foundation",
+    "Amazon Literary",
+    "Arison Arts",
+    "Emily Hall Tremaine",
+    "Frankenthaler",
+    "Jerome",
+    "Joan Mitchell",
+    "Kraus Family",
+    "Knight",
+    "Neiman Foundation",
+    "Metabolic Studio",
+    "Pritzker Pucker",
+    "Salomon Family",
+    "Rauschenberg Foundation",
+    "Hostetler-Wrigley",
+    "Teiger Foundation",
+    "Wallace Foundation"
+   ]
+  },
+  {
+   "name": "MAP Fund",
+   "area": "Arts",
+   "year": 2008,
+   "amount": 28.6,
+   "basis": "Cumulative DDF and Mellon regranting since 2008",
+   "source": "https://mapfund.org/about/history",
+   "partners": [
+    "Mellon"
+   ]
+  },
+  {
+   "name": "National Dance Project",
+   "area": "Arts",
+   "year": 2025,
+   "amount": null,
+   "basis": "Reported in 2025; amount not found",
+   "source": null,
+   "partners": [
+    "Mellon"
+   ]
+  },
+  {
+   "name": "Tribal Nations Conservation Pledge",
+   "area": "Environment",
+   "year": 2023,
+   "amount": 102.5,
+   "basis": "$102.5M pledge over five years; DDF's share is about $32M",
+   "source": "https://www.philanthropy.com/article/15-grant-makers-pool-102-5-million-for-indigenous-led-conservation-efforts",
+   "partners": [
+    "Alaska Conservation",
+    "Christensen Fund",
+    "Decolonizing Wealth",
+    "Moore",
+    "Grousemont",
+    "J.M. Kaplan Fund",
+    "Packard",
+    "Resources Legacy Fund",
+    "Re:wild",
+    "Walton Family",
+    "Water Foundation",
+    "Wilburforce",
+    "Hewlett",
+    "Wyss"
+   ]
+  },
+  {
+   "name": "Catalyst Fund",
+   "area": "Environment",
+   "year": 2019,
+   "amount": 2.5,
+   "basis": "Fund total reported with the 2019 grants",
+   "source": "https://landscapeconservation.org/wp-content/uploads/2017/12/Catalyst-Fund_2019-Grants-Descriptions_Final.pdf",
+   "partners": [
+    "Hewlett"
+   ]
+  },
+  {
+   "name": "OPT-In for Families",
+   "area": "Child Well-being",
+   "year": 2024,
+   "amount": 33,
+   "basis": "$33M over three years",
+   "source": "https://dorisduke.org/news/doris-duke-foundation-launches-new-opt-in-for-families-initiative-to-refocus-the-child-welfare-system-on-prevention",
+   "partners": [
+    "Duke Endowment",
+    "Aviv"
+   ]
+  },
+  {
+   "name": "Think of Us",
+   "area": "Child Well-being",
+   "year": 2023,
+   "amount": 47.5,
+   "basis": "Audacious Project award in 2023",
+   "source": "https://www.insidephilanthropy.com/home/2024/5/22/seven-funders-working-to-improve-child-welfare-and-foster-care",
+   "partners": [
+    "Casey",
+    "Hilton",
+    "Aviv",
+    "Audacious Project"
+   ]
+  },
+  {
+   "name": "Health Research Pathways Collective",
+   "area": "Medical Research",
+   "year": 2024,
+   "amount": null,
+   "basis": "Launched 2024; amount not found",
+   "source": "https://www.dorisduke.org/news--insights/articles/revisiting-research-pathways",
+   "partners": [
+    "American Cancer Society",
+    "American Heart Assoc.",
+    "Burroughs Wellcome",
+    "Dana Foundation",
+    "Donaghue",
+    "Robertson",
+    "Susan G. Komen"
+   ]
+  },
+  {
+   "name": "COVID-19 Clinical Scientists Fund",
+   "area": "Medical Research",
+   "year": 2021,
+   "amount": 12.1,
+   "basis": "First round of grants to 22 medical schools",
+   "source": "https://www.dorisduke.org/siteassets/news--insights/2021-press-releases/11.16.21-covid19-frcs-press-release.pdf",
+   "partners": [
+    "American Heart Assoc.",
+    "Burroughs Wellcome",
+    "Templeton",
+    "Rita Allen",
+    "Walder"
+   ]
+  }
+ ],
+ "endowments": {
+  "DDF": 2.19,
+  "Ford": 15.8,
+  "Hewlett": 13.34,
+  "MacArthur": 8.68,
+  "Moore": 8.77,
+  "Packard": 8.33,
+  "Mellon": 8.11,
+  "Hilton": 7.1,
+  "Duke Endowment": 5.02,
+  "Casey": 3.44,
+  "Templeton": 3.4,
+  "Wyss": 2.45,
+  "Lumina": 1.45,
+  "Rockefeller Brothers": 1.41,
+  "Surdna": 1.2,
+  "Siegel Endowment": 0.57,
+  "Nathan Cummings": 0.48,
+  "Omidyar": 0.39,
+  "Warhol Foundation": 0.36,
+  "Altman": 0.29,
+  "Robertson": 0.28,
+  "Frankenthaler": 0.17,
+  "Mozilla": 0.12,
+  "Kapor": 0.12
+ }
+}
